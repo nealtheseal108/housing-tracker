@@ -132,7 +132,7 @@ a{color:var(--accent-2)}
     </div>
   </section>
 
-  <footer>Neal and Aashay update this through the <a href="https://claude.ai/artifact/3NETBHvvtqvRktJ5B5ZTTP" target="_blank" rel="noopener">chat tracker</a>; changes copy here every 30 minutes while Neal's Mac is awake. Prices checked Nov 28, 2026; listings change daily, so confirm before paying anything.</footer>
+  <footer>Neal and Aashay update this through the <a href="https://claude.ai/artifact/3NETBHvvtqvRktJ5B5ZTTP" target="_blank" rel="noopener">chat tracker</a>; changes copy here each time the tracker syncs. Prices checked Nov 28, 2026; listings change daily, so confirm before paying anything.</footer>
 </div>
 <script>
 const $=s=>document.querySelector(s);
@@ -225,7 +225,7 @@ function render(){
 
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
   D=d;
-  $('#synced').textContent=d.synced_at?'synced '+d.synced_at.replace('T',' ').slice(0,16)+' · syncs every 30 min':'syncs every 30 min';
+  $('#synced').textContent=d.synced_at?'synced '+d.synced_at.replace('T',' ').slice(0,16):'not synced yet';
   const ch=Array.isArray(d.changes)?d.changes:[];
   $('#log').innerHTML=ch.length?ch.map(l=>`<div class="tlrow"><div class="tlwhen">${esc((l.at||'').replace('T',' ').slice(0,16))}</div><div class="tlwhat">${esc(l.summary||'')}${l.said?'<span>“'+esc(l.said)+'”</span>':''}</div></div>`).join(''):'<div class="empty">No changes yet.</div>';
   $('#mnneed').textContent=d.minneapolis.need;
