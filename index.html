@@ -3,64 +3,131 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Neal & Aashay Housing Tracker</title>
+<title>Neal & Aashay Housing HQ</title>
 <style>
-:root{--bg:#f6f4ef;--card:#fffdf8;--ink:#1d2321;--mute:#5d6763;--line:#e3ded2;--accent:#2f6f5e;--accent2:#c8692c;--warn:#a5481b;--good:#2f6f5e;--chip:#ece7db}
-@media (prefers-color-scheme:dark){:root{--bg:#141816;--card:#1c2220;--ink:#e7ece9;--mute:#9aa6a1;--line:#2c3532;--accent:#6dbba4;--accent2:#e09a63;--warn:#f0a074;--good:#6dbba4;--chip:#26302c}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
-.wrap{max-width:1180px;margin:0 auto;padding:24px 16px 60px}
-h1{font-size:26px;margin:0 0 4px;letter-spacing:-.01em}h2{font-size:19px;margin:32px 0 10px}
-.sub{color:var(--mute);margin:0 0 18px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:14px 0 18px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
-.stat b{display:block;font-size:22px;font-variant-numeric:tabular-nums}.stat span{color:var(--mute);font-size:13px}
-.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 12px}
-select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
-button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
-table{border-collapse:collapse;width:100%;min-width:900px}
-th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);background:var(--chip);position:sticky;top:0}
-td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
-tr:last-child td{border-bottom:0}
-.name{font-weight:600}.small{color:var(--mute);font-size:13px}
-.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;background:var(--chip);white-space:nowrap}
-.s-Replied,.s-Tour{background:#d9efe6;color:#1f5546}.s-Applied,.s-Signed{background:#2f6f5e;color:#fff}
-.s-Call,.s-Email{background:#f6e2d2;color:#8a3d12}.s-No{opacity:.6;text-decoration:line-through}
-@media (prefers-color-scheme:dark){.s-Replied,.s-Tour{background:#1f3d35;color:#bfe7d9}.s-Call,.s-Email{background:#3e2a1d;color:#f3c3a0}}
-.walk{color:var(--good);font-weight:600}.busx{color:var(--accent2);font-weight:600}
-.warn{color:var(--warn)}
-a{color:var(--accent)}
-.note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:10px 14px;margin:10px 0;color:var(--mute)}
-footer{margin-top:28px;color:var(--mute);font-size:13px}
+:root{--bg:#f6f8fa;--surface:#fff;--surface-2:#eef2f6;--ink:#101822;--muted:#6b7889;--faint:#9aa6b4;--line:#e3e9f0;--line-2:#d3dbe4;--accent:#0d9488;--accent-2:#0f766e;--accent-soft:#d6f0ec;--now:#e07b39;--now-soft:#fbe6d6;--applied:#3b82f6;--applied-bg:#e2ecfd;--interview:#d9820a;--interview-bg:#fbecd3;--offer:#16a34a;--offer-bg:#dcf3e2;--rejected:#b8546a;--rejected-bg:#f6e2e7;--research:#8b95a3;--research-bg:#eef1f5;--shadow:0 1px 2px rgba(16,24,34,.04),0 4px 16px rgba(16,24,34,.06);--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--r:13px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d131b;--surface:#141c26;--surface-2:#1b2532;--ink:#e9eef4;--muted:#8593a3;--faint:#5d6b7b;--line:#26313e;--line-2:#32404f;--accent:#2dd4bf;--accent-2:#14b8a6;--accent-soft:#123330;--now:#f0894a;--now-soft:#3a2416;--applied:#5b9bf8;--applied-bg:#182a44;--interview:#e8a13f;--interview-bg:#3a2c14;--offer:#3fca6a;--offer-bg:#16311f;--rejected:#dd7a90;--rejected-bg:#3a1f26;--research:#9aa6b4;--research-bg:#222c38;--shadow:0 1px 2px rgba(0,0,0,.35),0 8px 26px rgba(0,0,0,.3);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d131b;--surface:#141c26;--surface-2:#1b2532;--ink:#e9eef4;--muted:#8593a3;--faint:#5d6b7b;--line:#26313e;--line-2:#32404f;--accent:#2dd4bf;--accent-2:#14b8a6;--accent-soft:#123330;--now:#f0894a;--now-soft:#3a2416;--applied:#5b9bf8;--applied-bg:#182a44;--interview:#e8a13f;--interview-bg:#3a2c14;--offer:#3fca6a;--offer-bg:#16311f;--rejected:#dd7a90;--rejected-bg:#3a1f26;--research:#9aa6b4;--research-bg:#222c38;--shadow:0 1px 2px rgba(0,0,0,.35),0 8px 26px rgba(0,0,0,.3);color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg)}
+.wrap{font-family:var(--sans);color:var(--ink);background:var(--bg);min-height:100vh;max-width:940px;margin:0 auto;padding:24px 20px 80px;-webkit-font-smoothing:antialiased}
+.brand{display:flex;align-items:center;gap:11px}.dot{width:11px;height:11px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+h1{font-size:25px;letter-spacing:-.02em;font-weight:800;margin:0}
+.status{font-family:var(--mono);font-size:12.5px;color:var(--muted);margin:9px 0 0;line-height:1.6}.status b{color:var(--now)}
+nav.tabs{display:flex;gap:6px;margin:20px 0 4px;flex-wrap:wrap;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:20}
+nav.tabs button{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--muted);background:var(--surface-2);border:1px solid var(--line);border-radius:9px;padding:8px 14px;cursor:pointer}
+nav.tabs button.on{color:#fff;background:var(--accent);border-color:var(--accent)}
+nav.tabs button:focus-visible,.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+section.view{display:none;margin-top:12px}section.view.on{display:grid;gap:14px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.phead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 17px 13px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.phead h2{font-size:12px;text-transform:uppercase;letter-spacing:.13em;font-weight:700;margin:0}.phead .hint{font-family:var(--mono);font-size:10.5px;color:var(--faint)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0}
+.kpi{padding:14px 17px;border-right:1px solid var(--line)}.kpi:last-child{border-right:none}
+.kpi b{display:block;font-size:21px;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.kpi span{font-size:11.5px;color:var(--muted)}.kpi i{display:block;font-style:normal;font-family:var(--mono);font-size:10.5px;color:var(--faint);margin-top:2px}
+.funnel{display:flex;flex-wrap:wrap;gap:8px;padding:14px 17px;border-bottom:1px solid var(--line)}
+.controls{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:12px 17px;border-bottom:1px solid var(--line)}
+.chip{font-family:var(--sans);font-size:12px;font-weight:600;color:var(--muted);background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:5px 11px;cursor:pointer;white-space:nowrap}
+.chip.on{color:#fff;background:var(--accent);border-color:var(--accent)}
+.chip .n{font-family:var(--mono);font-size:10.5px;opacity:.8;margin-left:4px}
+.controls label{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--faint);display:flex;align-items:center;gap:6px}
+select{font-family:var(--sans);font-size:12px;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+.rows{list-style:none;margin:0;padding:4px 8px 8px}
+.sdiv{padding:14px 9px 6px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
+.sdiv:first-child{padding-top:6px}
+.sdiv span{border-bottom:2px solid var(--line-2);padding-bottom:5px;display:inline-block}
+.sdiv.walk span{border-color:var(--accent)}.sdiv.bus span{border-color:var(--applied)}
+.prow{padding:11px 9px;border-top:1px solid var(--line)}.sdiv+.prow{border-top:none}
+.ptop{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pco{font-size:14.5px;font-weight:650;min-width:0}
+.pco a{color:inherit;text-decoration:none;border-bottom:1px dashed var(--line-2)}.pco a:hover{color:var(--accent-2);border-color:var(--accent)}
+.pro{font-size:12px;color:var(--muted);flex:1;min-width:120px}
+.money{font-family:var(--mono);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.money small{font-weight:500;color:var(--faint);font-size:10.5px}
+.pdet{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px 16px;margin-top:7px;font-size:12px;color:var(--muted)}
+.pdet div{min-width:0;overflow-wrap:anywhere}.pdet b{color:var(--ink);font-weight:600}
+.pnext{margin-top:7px;font-size:12.5px;padding:7px 10px;background:var(--surface-2);border-radius:8px;overflow-wrap:anywhere}
+.pnext .lbl{font-family:var(--mono);font-size:10px;font-weight:700;color:var(--accent-2);text-transform:uppercase;letter-spacing:.06em;margin-right:6px}
+.pnext.mine .lbl{color:var(--now)}
+.pnote{margin-top:5px;font-size:12px;color:var(--faint);font-style:italic}
+.apply{font-size:11px;font-weight:650;color:var(--accent-2);background:var(--accent-soft);border-radius:7px;padding:4px 9px;text-decoration:none;white-space:nowrap}.apply:hover{filter:brightness(.96)}
+.pill{font-size:11px;font-weight:650;padding:4px 10px;border-radius:999px;font-family:var(--sans);white-space:nowrap}
+.st-research{color:var(--research);background:var(--research-bg)}.st-now{color:var(--now);background:var(--now-soft)}.st-applied{color:var(--applied);background:var(--applied-bg)}.st-interview{color:var(--interview);background:var(--interview-bg)}.st-offer{color:var(--offer);background:var(--offer-bg)}.st-rejected{color:var(--rejected);background:var(--rejected-bg)}
+.areab{font-size:10px;font-weight:800;padding:3px 8px;border-radius:6px;white-space:nowrap;letter-spacing:.03em;color:#fff;background:var(--accent)}
+.areab.bus{background:var(--applied)}
+.datechip{font-size:10px;font-weight:700;padding:3px 8px;border-radius:6px;white-space:nowrap;letter-spacing:.02em;font-family:var(--mono);color:var(--muted);background:var(--surface-2)}
+.datechip.warn{color:var(--rejected);background:var(--rejected-bg)}.datechip.ok{color:var(--offer);background:var(--offer-bg)}
+.prow-closed{opacity:.55}.prow-closed .pco{text-decoration:line-through}
+.empty{padding:20px 17px;color:var(--muted);font-size:13.5px;text-align:center}
+.prose{padding:14px 17px;font-size:13.5px;line-height:1.6;max-width:68ch}.prose p{margin:0 0 10px}.prose p:last-child{margin:0}
+.prose code{font-family:var(--mono);font-size:12px;background:var(--surface-2);padding:1px 5px;border-radius:5px}
+.tl{padding:4px 17px 14px}
+.tlrow{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.tlrow:first-child{border-top:none}
+.tlwhen{font-family:var(--mono);font-size:11.5px;color:var(--accent-2);font-weight:600}
+.tlwhat{font-size:14px;font-weight:600}.tlwhat span{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-top:2px}
+footer{margin-top:22px;font-family:var(--mono);font-size:11px;color:var(--faint);line-height:1.6}
+footer code{color:var(--muted)}
+a{color:var(--accent-2)}
+@media (max-width:560px){.wrap{padding:18px 16px 60px}.kpi{border-right:none;border-bottom:1px solid var(--line)}.controls label{margin-left:0}.tlrow{grid-template-columns:1fr;gap:2px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>Neal &amp; Aashay — Housing Tracker</h1>
-  <p class="sub" id="sub">Loading…</p>
+  <div class="brand"><span class="dot"></span><h1>Housing HQ</h1></div>
+  <p class="status" id="status">Loading data.json…</p>
 
-  <div class="cards" id="cards"></div>
-  <div class="note"><b>How costs are counted.</b> We need Chapel Hill Aug 2027 – May 2028 (10 months). "You pay" uses the shortest lease each place offers that covers that span: a 12-month lease starting in August also bills June–July 2028; one starting in June bills June–July 2027 while Neal is in Minneapolis. Rent is the whole unit; per person = ÷ 2, before utilities (plan ~$75–125 each/month).</div>
+  <nav class="tabs" role="tablist">
+    <button data-v="ch" class="on">Chapel Hill 2027–28</button>
+    <button data-v="mn">Minneapolis summer</button>
+    <button data-v="how">How costs work</button>
+  </nav>
 
-  <h2>Chapel Hill 2027–28 (2BR, ≤ $800 each)</h2>
-  <div class="bar">
-    <button data-f="all" class="on">All</button><button data-f="walk">Walkable</button><button data-f="bus">Bus</button>
-    <label class="small">Sort <select id="sort"><option value="loc">Location first</option><option value="pp">Rent per person</option><option value="year">School-year cost each</option><option value="status">Status</option></select></label>
-    <label class="small">Status <select id="stat"><option value="">Any</option></select></label>
-  </div>
-  <div class="tbl"><table><thead><tr>
-    <th>Place</th><th>Where</th><th>2BR rent</th><th>Each / mo</th><th>Lease</th><th>Unused months</th><th>School year, each</th><th>Status</th><th>Next step</th>
-  </tr></thead><tbody id="ch"></tbody></table></div>
+  <section class="view on" id="v-ch">
+    <div class="panel">
+      <div class="phead"><h2>Snapshot</h2><span class="hint">2BR · Neal + Aashay · ≤ $800 each</span></div>
+      <div class="kpis" id="kpis"></div>
+    </div>
+    <div class="panel">
+      <div class="phead"><h2>Places</h2><span class="hint" id="chhint"></span></div>
+      <div class="funnel" id="funnel"></div>
+      <div class="controls">
+        <button class="chip on" data-f="all">All</button><button class="chip" data-f="walk">Walkable</button><button class="chip" data-f="bus">Bus</button>
+        <label>sort <select id="sort"><option value="loc">Location first</option><option value="pp">Rent per person</option><option value="year">School-year cost each</option><option value="status">Furthest along</option></select></label>
+      </div>
+      <ul class="rows" id="ch"></ul>
+    </div>
+  </section>
 
-  <h2>Minneapolis — summer 2027 (Neal, own room)</h2>
-  <p class="small" id="mnneed"></p>
-  <div class="tbl"><table><thead><tr><th>Option</th><th>Where / commute to 800 Nicollet Mall</th><th>Price</th><th>Status</th><th>Notes</th></tr></thead><tbody id="mn"></tbody></table></div>
+  <section class="view" id="v-mn">
+    <div class="panel">
+      <div class="phead"><h2>Minneapolis · U.S. Bank internship</h2><span class="hint">Neal only · own room · furnished</span></div>
+      <div class="prose"><p id="mnneed"></p></div>
+      <ul class="rows" id="mn"></ul>
+    </div>
+  </section>
 
-  <footer>Data lives in <code>data.json</code> in this repo. To update a status, edit that file on GitHub (pencil icon) or ask Claude to update it. Prices checked Nov 28, 2026; listings change daily — confirm before paying anything.</footer>
+  <section class="view" id="v-how">
+    <div class="panel">
+      <div class="phead"><h2>How costs are counted</h2><span class="hint">need Aug 2027 → May 2028</span></div>
+      <div class="prose">
+        <p>We need Chapel Hill for the school year: <b>August 2027 through May 2028</b>, which is 10 months. Neal is in Minneapolis for the U.S. Bank internship in summer 2027, so a lease that starts in June bills two months nobody lives there.</p>
+        <p><b>Lease</b> is the shortest lease each place offers that still covers the full school year. <b>Unused months</b> are the months on that lease outside Aug–May. <b>School year, each</b> is rent ÷ 2 × lease length, before utilities (plan about $75–125 each per month).</p>
+        <p>Rent shown is for the whole unit. A 9-month lease is the best case; June or August starts are acceptable.</p>
+      </div>
+      <div class="tl">
+        <div class="tlrow"><div class="tlwhen">9 mo · Aug</div><div class="tlwhat">Aug 2027 – Apr 2028<span>Ends one month early; we would need May covered another way.</span></div></div>
+        <div class="tlrow"><div class="tlwhen">10 mo · Aug</div><div class="tlwhat">Aug 2027 – May 2028<span>Exact fit. 0 unused months.</span></div></div>
+        <div class="tlrow"><div class="tlwhen">12 mo · Aug</div><div class="tlwhat">Aug 2027 – Jul 2028<span>2 unused months: June and July 2028 (sublet them).</span></div></div>
+        <div class="tlrow"><div class="tlwhen">12 mo · Jun</div><div class="tlwhat">Jun 2027 – May 2028<span>2 unused months: June and July 2027, while Neal is in Minneapolis.</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>Data lives in <code>data.json</code> in this repo. Edit it on GitHub (pencil icon) or ask Claude to update a status. Prices checked Nov 28, 2026; listings change daily, so confirm before paying anything.</footer>
 </div>
 <script>
 const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ym=s=>{const [y,m]=s.split('-').map(Number);return y*12+(m-1)};
 const NEED_FROM=ym('2027-08'), NEED_TO=ym('2028-05');
 function leasePlan(p){
@@ -72,44 +139,95 @@ function leasePlan(p){
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const fmtYm=k=>MON[k%12]+' '+Math.floor(k/12);
 const money=n=>n==null?'—':'$'+Math.round(n).toLocaleString();
-const sKey=s=>s.split(' ')[0];
-let D, filt='all';
+// status → PM-tracker colour family
+const ST={'Not contacted':'research','Email drafted':'now','Call needed':'now','Emailed':'applied','Replied':'interview','Tour scheduled':'interview','Toured':'interview','Applied':'offer','Signed':'offer','No / not a fit':'rejected'};
+const MINE=new Set(['Email drafted','Call needed','Not contacted']);
+const pill=s=>`<span class="pill st-${ST[s]||'research'}">${esc(s)}</span>`;
+let D, filt='all', stFilt='';
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+function showView(v){
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  store.set('hh-view',v);
+}
+
+function row(r){
+  const p=r.plan, closed=r.status==='No / not a fit';
+  const lease=p.covers?`${p.L} mo from ${fmtYm(p.start)}`:`${p.L} mo · ends early`;
+  const ucls=!p.covers?'warn':(p.unused?'':'ok');
+  const utxt=!p.covers?'short of May':(p.unused?`${p.unused} unused mo`:'0 unused');
+  const name=r.link?`<a href="${esc(r.link)}" target="_blank" rel="noopener">${esc(r.name)}</a>`:esc(r.name);
+  return `<li class="prow${closed?' prow-closed':''}">
+    <div class="ptop">
+      <span class="areab ${r.area}">${r.area==='walk'?'WALK':'BUS'}</span>
+      <span class="pco">${name}</span>
+      <span class="pro">${esc(r.manager||'')}${r.beds?' · '+esc(r.beds):''}</span>
+      <span class="money">${money(r.pp)}<small> each/mo</small></span>
+      ${pill(r.status)}
+    </div>
+    <div class="pdet">
+      <div><b>${money(r.rent)}</b> unit${r.rent_note?' · '+esc(r.rent_note):''}</div>
+      <div>${[r.walk,r.bus&&('bus: '+r.bus)].filter(Boolean).map(esc).join(' · ')}${r.where?'<br>'+esc(r.where):''}</div>
+      <div><span class="datechip">${lease}</span> <span class="datechip ${ucls}">${utxt}</span>${(r.lease_months||[]).length>1?' <span class="datechip">offers '+r.lease_months.join('/')+'</span>':''}<br><b>${money(r.year)}</b> school year each</div>
+    </div>
+    ${r.next?`<div class="pnext${MINE.has(r.status)?' mine':''}"><span class="lbl">${MINE.has(r.status)?'on us':'next'}</span>${esc(r.next)}${r.contact?' · <span style="font-family:var(--mono);font-size:11.5px">'+esc(r.contact)+'</span>':''}</div>`:''}
+    ${r.notes?`<div class="pnote">${esc(r.notes)}</div>`:''}
+  </li>`;
+}
+
 function render(){
-  const order=D.statuses; const sortBy=$('#sort').value; const st=$('#stat').value;
+  const order=D.statuses, sortBy=$('#sort').value;
   let rows=D.chapel_hill.map((p,i)=>({...p,i,plan:leasePlan(p),pp:p.rent==null?null:p.rent/2}));
   rows.forEach(r=>r.year=r.pp==null?null:r.pp*r.plan.L);
-  rows=rows.filter(r=>(filt==='all'||r.area===filt)&&(!st||r.status===st));
+  const all=rows;
+  rows=rows.filter(r=>(filt==='all'||r.area===filt)&&(!stFilt||r.status===stFilt));
   const cmp={loc:(a,b)=>(a.area===b.area?a.i-b.i:(a.area==='walk'?-1:1)),pp:(a,b)=>(a.pp??1e9)-(b.pp??1e9),year:(a,b)=>(a.year??1e9)-(b.year??1e9),status:(a,b)=>order.indexOf(b.status)-order.indexOf(a.status)}[sortBy];
   rows.sort(cmp);
-  $('#ch').innerHTML=rows.map(r=>`<tr>
-    <td><div class="name">${r.link?`<a href="${r.link}" target="_blank" rel="noopener">${r.name}</a>`:r.name}</div><div class="small">${r.manager||''}${r.beds?' · '+r.beds:''}</div></td>
-    <td><span class="${r.area==='walk'?'walk':'busx'}">${r.area==='walk'?'Walk':'Bus'}</span> <span class="small">${[r.walk,r.bus&&('bus '+r.bus)].filter(Boolean).join(' · ')}</span><div class="small">${r.where||''}</div></td>
-    <td class="num">${money(r.rent)}<div class="small">${r.rent_note||''}</div></td>
-    <td class="num"><b>${money(r.pp)}</b></td>
-    <td class="small">${r.plan.L} mo from ${fmtYm(r.plan.start)}${(r.lease_months||[]).length>1?'<br>offers '+r.lease_months.join('/')+' mo':''}</td>
-    <td class="num ${r.plan.unused?'warn':''}">${r.plan.covers?(r.plan.unused||'0'):'<span class="warn">ends early</span>'}</td>
-    <td class="num">${money(r.year)}</td>
-    <td><span class="pill s-${sKey(r.status)}">${r.status}</span></td>
-    <td class="small">${r.next||''}${r.contact?'<br>'+r.contact:''}${r.notes?'<br><i>'+r.notes+'</i>':''}</td>
-  </tr>`).join('');
-  const all=D.chapel_hill, walk=all.filter(p=>p.area==='walk');
-  const best=a=>a.filter(p=>p.rent).map(p=>({p,v:p.rent/2*leasePlan(p).L})).sort((x,y)=>x.v-y.v)[0];
+  let html='';
+  if(!rows.length) html='<li class="empty">Nothing matches these filters.</li>';
+  else if(sortBy==='loc'){
+    for(const a of ['walk','bus']){const g=rows.filter(r=>r.area===a); if(!g.length) continue;
+      html+=`<li class="sdiv ${a}"><span>${a==='walk'?'Walkable to campus':'Bus to campus'} · ${g.length}</span></li>`+g.map(row).join('');}
+  } else html=rows.map(row).join('');
+  $('#ch').innerHTML=html;
+  $('#chhint').textContent=`${rows.length} of ${all.length} shown`;
+
+  // funnel chips double as a status filter
+  const counts={}; all.forEach(r=>counts[r.status]=(counts[r.status]||0)+1);
+  $('#funnel').innerHTML=`<button class="chip${stFilt?'':' on'}" data-s="">Any status<span class="n">${all.length}</span></button>`+
+    order.filter(s=>counts[s]).map(s=>`<button class="chip${stFilt===s?' on':''}" data-s="${esc(s)}">${esc(s)}<span class="n">${counts[s]}</span></button>`).join('');
+  $('#funnel').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{stFilt=b.dataset.s;render()});
+
+  const walk=all.filter(r=>r.area==='walk');
+  const best=a=>a.filter(r=>r.year!=null&&r.status!=='No / not a fit').sort((x,y)=>x.year-y.year)[0];
   const bw=best(walk), ba=best(all);
-  const cnt=s=>all.filter(p=>p.status===s).length;
-  $('#cards').innerHTML=[
-    [all.length,'places tracked'],[walk.length,'walkable'],[cnt('Replied'),'have replied'],[cnt('Email drafted')+cnt('Call needed'),'waiting on us to send/call'],
-    [bw?money(bw.v):'—','cheapest walkable school year (each)'+(bw?' · '+bw.p.name:'')],[ba?money(ba.v):'—','cheapest overall (each)'+(ba?' · '+ba.p.name:'')]
-  ].map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
+  const n=s=>counts[s]||0;
+  $('#kpis').innerHTML=[
+    [all.length,'places tracked',`${walk.length} walkable`],
+    [n('Replied')+n('Tour scheduled')+n('Toured'),'have replied','waiting on tours'],
+    [n('Email drafted')+n('Call needed'),'on us','emails to send / calls'],
+    [bw?money(bw.year):'—','cheapest walkable year',bw?bw.name:''],
+    [ba?money(ba.year):'—','cheapest overall year',ba?ba.name:'']
+  ].map(([b,s,i])=>`<div class="kpi"><b>${esc(b)}</b><span>${esc(s)}</span><i>${esc(i)}</i></div>`).join('');
+
+  $('#status').innerHTML=`${all.length} places · ${walk.length} walkable · <b>${n('Email drafted')+n('Call needed')} waiting on us</b> · updated ${esc(D.updated)}`;
 }
+
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
-  D=d; $('#sub').textContent=d.school_year.note+'  ·  Updated '+d.updated;
-  $('#stat').innerHTML='<option value="">Any</option>'+d.statuses.map(s=>`<option>${s}</option>`).join('');
+  D=d;
   $('#mnneed').textContent=d.minneapolis.need;
-  $('#mn').innerHTML=d.minneapolis.options.map(o=>`<tr><td class="name">${o.link?`<a href="${o.link}" target="_blank" rel="noopener">${o.name}</a>`:o.name}</td><td class="small">${o.where}${o.commute?' · '+o.commute:''}</td><td class="num">${o.price}</td><td><span class="pill s-${sKey(o.status)}">${o.status}</span></td><td class="small">${o.notes||''}</td></tr>`).join('');
+  $('#mn').innerHTML=d.minneapolis.options.map(o=>`<li class="prow">
+    <div class="ptop"><span class="pco">${o.link?`<a href="${esc(o.link)}" target="_blank" rel="noopener">${esc(o.name)}</a>`:esc(o.name)}</span>
+    <span class="pro">${esc(o.where)}${o.commute?' · '+esc(o.commute):''}</span><span class="money">${esc(o.price)}</span>${pill(o.status)}</div>
+    ${o.notes?`<div class="pnote">${esc(o.notes)}</div>`:''}</li>`).join('')||'<li class="empty">No options yet.</li>';
   render();
-}).catch(e=>{$('#sub').textContent='Could not load data.json: '+e});
+}).catch(e=>{$('#status').textContent='Could not load data.json: '+e});
+
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>showView(b.dataset.v));
 document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filt=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.classList.toggle('on',x===b));render()});
-$('#sort').onchange=render;$('#stat').onchange=render;
+$('#sort').onchange=render;
+const sv=store.get('hh-view'); if(sv&&document.getElementById('v-'+sv)) showView(sv);
 </script>
 </body>
 </html>
