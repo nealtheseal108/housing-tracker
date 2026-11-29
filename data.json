@@ -446,7 +446,7 @@
   }
  ],
  "minneapolis": {
-  "need": "Neal only, own room, furnished, about June 5 - Aug 14, 2027 (internship June 7 - Aug 13). Budget $1,100-$1,400/month.",
+  "need": "Neal only, own room, furnished, about June 5 - Aug 14, 2027 (internship June 7 - Aug 13). Hard cap $1,300/month all-in (rent + utilities); aim for $1,000-$1,300.",
   "options": [
    {
     "commute": "~30-35 min Green Line",
@@ -500,7 +500,7 @@
     "commute": "~20 min walk",
     "link": "https://www.apartments.com/aberdeen-apartments-minneapolis-mn/wjvqy5l/",
     "name": "Aberdeen Apartments (furnished studio)",
-    "notes": "Short-term leases on furnished units only. $500 deposit.",
+    "notes": "Short-term leases on furnished units only. $500 deposit. Over the $1,300 cap (about $1,575 with utilities).",
     "order": 104,
     "price": "from $1,500/month + $75 utilities",
     "region": "mn",
@@ -511,5 +511,5 @@
   ]
  },
  "changes": [],
- "synced_at": "2026-11-28T16:32-08:00"
+ "synced_at": "2026-11-28T16:43-08:00"
 }
