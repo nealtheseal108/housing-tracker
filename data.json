@@ -29,14 +29,14 @@
    "link": "https://millhouseproperties.appfolio.com/listings",
    "manager": "Mill House Properties",
    "name": "1006 S. Columbia St #4",
-   "next": "Send Mill House email; ask about 9-month lease",
+   "next": "Wait for Mill House reply (emailed Nov 28 with the 9-month lease question)",
    "notes": "Coin laundry. Cheapest walkable option.",
    "order": 0,
    "region": "ch",
    "rent": 1299,
    "rent_note": "$1,200 rent + $40 benefits package + $59 internet",
    "start": "2027-06-01",
-   "status": "Email drafted",
+   "status": "Emailed",
    "updated_at": "2026-11-28",
    "walk": "short walk (check map)",
    "where": "S. Columbia St, by campus and the hospital side"
@@ -98,14 +98,14 @@
    "link": "https://millhouseproperties.appfolio.com/listings",
    "manager": "Mill House Properties",
    "name": "408 MLK Jr Blvd (A1 / A2 / B4)",
-   "next": "Asked if it can start June 1",
+   "next": "Wait for Mill House reply (asked about a June 1 start, Nov 28)",
    "notes": "Listed for late May 2027.",
    "order": 3,
    "region": "ch",
    "rent": 1600,
    "rent_note": "",
    "start": "2027-05-25",
-   "status": "Email drafted",
+   "status": "Emailed",
    "updated_at": "2026-11-28",
    "walk": "short walk (check map)",
    "where": "MLK Jr Blvd near Franklin St"
@@ -121,14 +121,14 @@
    "link": "https://millhouseproperties.appfolio.com/listings",
    "manager": "Mill House Properties",
    "name": "119 Cole St, Unit C",
-   "next": "Send Mill House email",
+   "next": "Wait for Mill House reply (emailed Nov 28)",
    "notes": "August start.",
    "order": 4,
    "region": "ch",
    "rent": 1600,
    "rent_note": "",
    "start": "2027-08-09",
-   "status": "Email drafted",
+   "status": "Emailed",
    "updated_at": "2026-11-28",
    "walk": "check map",
    "where": "In town"
@@ -536,6 +536,13 @@
    }
   ]
  },
- "changes": [],
- "synced_at": "2026-11-28T16:46-08:00"
+ "changes": [
+  {
+   "at": "2026-11-29T00:10:00Z",
+   "by": null,
+   "said": null,
+   "summary": "Mill House email sent for 1006 S. Columbia #4, 119 Cole St C and 408 MLK: Email drafted → Emailed"
+  }
+ ],
+ "synced_at": "2026-11-28T17:11-08:00"
 }
