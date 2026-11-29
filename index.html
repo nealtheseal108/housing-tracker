@@ -75,13 +75,21 @@ a{color:var(--accent-2)}
 <div class="wrap">
   <div class="brand"><span class="dot"></span><h1>Housing HQ</h1></div>
   <p class="status" id="status">Loading data.json…</p>
-  <div class="panel" style="margin-top:16px;border-color:var(--accent)"><div class="prose"><p><b>This page is an old snapshot from Nov 28.</b> The live tracker, which Neal and Aashay both update by chat, is at <a href="https://claude.ai/artifact/3NETBHvvtqvRktJ5B5ZTTP" target="_blank" rel="noopener">claude.ai/artifact/3NETBHvvtqvRktJ5B5ZTTP</a>. Sign in to claude.ai to open it.</p></div></div>
+  <p class="status"><a href="https://claude.ai/artifact/3NETBHvvtqvRktJ5B5ZTTP" target="_blank" rel="noopener">→ update by chat</a> · <span id="synced"></span></p>
 
   <nav class="tabs" role="tablist">
     <button data-v="ch" class="on">Chapel Hill 2027–28</button>
     <button data-v="mn">Minneapolis summer</button>
+    <button data-v="log">Changes</button>
     <button data-v="how">How costs work</button>
   </nav>
+
+  <section class="view" id="v-log">
+    <div class="panel">
+      <div class="phead"><h2>Recent changes</h2><span class="hint">newest first · from the chat tracker</span></div>
+      <div class="tl" id="log"><div class="empty">No changes yet.</div></div>
+    </div>
+  </section>
 
   <section class="view on" id="v-ch">
     <div class="panel">
@@ -124,7 +132,7 @@ a{color:var(--accent-2)}
     </div>
   </section>
 
-  <footer>Data lives in <code>data.json</code> in this repo. Edit it on GitHub (pencil icon) or ask Claude to update a status. Prices checked Nov 28, 2026; listings change daily, so confirm before paying anything.</footer>
+  <footer>Neal and Aashay update this through the <a href="https://claude.ai/artifact/3NETBHvvtqvRktJ5B5ZTTP" target="_blank" rel="noopener">chat tracker</a>; changes copy here every 30 minutes while Neal's Mac is awake. Prices checked Nov 28, 2026; listings change daily, so confirm before paying anything.</footer>
 </div>
 <script>
 const $=s=>document.querySelector(s);
@@ -217,6 +225,9 @@ function render(){
 
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
   D=d;
+  $('#synced').textContent=d.synced_at?'synced '+d.synced_at.replace('T',' ').slice(0,16)+' · syncs every 30 min':'syncs every 30 min';
+  const ch=Array.isArray(d.changes)?d.changes:[];
+  $('#log').innerHTML=ch.length?ch.map(l=>`<div class="tlrow"><div class="tlwhen">${esc((l.at||'').replace('T',' ').slice(0,16))}</div><div class="tlwhat">${esc(l.summary||'')}${l.said?'<span>“'+esc(l.said)+'”</span>':''}</div></div>`).join(''):'<div class="empty">No changes yet.</div>';
   $('#mnneed').textContent=d.minneapolis.need;
   $('#mn').innerHTML=d.minneapolis.options.map(o=>`<li class="prow">
     <div class="ptop"><span class="pco">${o.link?`<a href="${esc(o.link)}" target="_blank" rel="noopener">${esc(o.name)}</a>`:esc(o.name)}</span>
