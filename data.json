@@ -1,0 +1,444 @@
+{
+ "updated": "2026-11-28",
+ "school_year": {
+  "need_from": "2027-08",
+  "need_to": "2028-05",
+  "note": "Chapel Hill 2027-28, Neal + Aashay, 2BR, $1,600/month or less ($800 each). Prefer a 9-month lease (Aug-May). June or August starts are OK."
+ },
+ "statuses": [
+  "Not contacted",
+  "Email drafted",
+  "Call needed",
+  "Emailed",
+  "Replied",
+  "Tour scheduled",
+  "Toured",
+  "Applied",
+  "Signed",
+  "No / not a fit"
+ ],
+ "chapel_hill": [
+  {
+   "name": "1006 S. Columbia St #4",
+   "manager": "Mill House Properties",
+   "area": "walk",
+   "where": "S. Columbia St, by campus and the hospital side",
+   "walk": "short walk (check map)",
+   "bus": "on the bus line",
+   "rent": 1299,
+   "rent_note": "$1,200 rent + $40 benefits package + $59 internet",
+   "beds": "2BR/1BA",
+   "start": "2027-06-01",
+   "lease_months": [
+    12
+   ],
+   "status": "Email drafted",
+   "next": "Send Mill House email; ask about 9-month lease",
+   "contact": "rentals@millhouseproperties.com",
+   "link": "https://millhouseproperties.appfolio.com/listings",
+   "notes": "Coin laundry. Cheapest walkable option."
+  },
+  {
+   "name": "611 Hillsborough St #2",
+   "manager": "Carolina Realty of Chapel Hill",
+   "area": "walk",
+   "where": "Just north of Franklin St",
+   "walk": "short walk (check map)",
+   "bus": "",
+   "rent": 1500,
+   "rent_note": "",
+   "beds": "2BR",
+   "start": "2027-08-01",
+   "lease_months": [
+    12
+   ],
+   "status": "Call needed",
+   "next": "Call (919) 967-6408, Mon-Fri 10-4",
+   "contact": "(919) 967-6408",
+   "link": "https://carolinarealtyofchapelhill.appfolio.com/listings/detail/1ff42338-011b-4e24-9c00-07e8fda25ba4",
+   "notes": "No public email; use phone or the listing's inquiry form."
+  },
+  {
+   "name": "Brookside Condos #I2, 529 Hillsborough St",
+   "manager": "Carolina Realty of Chapel Hill",
+   "area": "walk",
+   "where": "Hillsborough St",
+   "walk": "~0.9 mi, about 18 min",
+   "bus": "on the bus line",
+   "rent": 1350,
+   "rent_note": "City garbage and lawn care included",
+   "beds": "2BR/1BA, 790 sq ft",
+   "start": "2027-06-18",
+   "lease_months": [
+    12
+   ],
+   "status": "Call needed",
+   "next": "Ask on the same Carolina Realty call",
+   "contact": "(919) 967-6408",
+   "link": "https://carolinarealtyofchapelhill.appfolio.com/listings",
+   "notes": "In-unit washer/dryer, off-street parking. Deposit $1,350."
+  },
+  {
+   "name": "408 MLK Jr Blvd (A1 / A2 / B4)",
+   "manager": "Mill House Properties",
+   "area": "walk",
+   "where": "MLK Jr Blvd near Franklin St",
+   "walk": "short walk (check map)",
+   "bus": "",
+   "rent": 1600,
+   "rent_note": "",
+   "beds": "2BR",
+   "start": "2027-05-25",
+   "lease_months": [
+    12
+   ],
+   "status": "Email drafted",
+   "next": "Asked if it can start June 1",
+   "contact": "rentals@millhouseproperties.com",
+   "link": "https://millhouseproperties.appfolio.com/listings",
+   "notes": "Listed for late May 2027."
+  },
+  {
+   "name": "119 Cole St, Unit C",
+   "manager": "Mill House Properties",
+   "area": "walk",
+   "where": "In town",
+   "walk": "check map",
+   "bus": "",
+   "rent": 1600,
+   "rent_note": "",
+   "beds": "2BR/1.5BA",
+   "start": "2027-08-09",
+   "lease_months": [
+    12
+   ],
+   "status": "Email drafted",
+   "next": "Send Mill House email",
+   "contact": "rentals@millhouseproperties.com",
+   "link": "https://millhouseproperties.appfolio.com/listings",
+   "notes": "August start."
+  },
+  {
+   "name": "Mill Creek (MLK Jr Blvd)",
+   "manager": "Louise Beck Properties",
+   "area": "walk",
+   "where": "MLK Jr Blvd",
+   "walk": "~0.8 mi, 15-17 min",
+   "bus": "",
+   "rent": 1595,
+   "rent_note": "Louise Beck charges about $15/mo extra",
+   "beds": "2BR/2BA",
+   "start": "2027-08",
+   "lease_months": [
+    12
+   ],
+   "status": "Replied",
+   "next": "Follow-up drafted: August, 9-month lease, total cost, tour",
+   "contact": "Louise Beck Properties (reply in thread)",
+   "link": "https://www.louisebeckproperties.com/",
+   "notes": "Replied Nov 9 with $1,595."
+  },
+  {
+   "name": "Kingswood",
+   "manager": "Greystar",
+   "area": "bus",
+   "where": "1105 Hwy 54 Bypass, Chapel Hill",
+   "walk": "0.9 mi",
+   "bus": "HS, J",
+   "rent": 1175,
+   "rent_note": "$1,150-$1,200; ~$21/mo fixed fees",
+   "beds": "2BR/1BA",
+   "start": "2027-08",
+   "lease_months": [
+    6,
+    10,
+    12
+   ],
+   "status": "Replied",
+   "next": "Apply-to-lock offer; tour first",
+   "contact": "Kingswood leasing office",
+   "link": "https://www.apartments.com/kingswood-students-save-up-to-10-chapel-hill-nc/nljeryn/",
+   "notes": "Students save up to 10%. Built 1971."
+  },
+  {
+   "name": "Royal Park",
+   "manager": "Greystar",
+   "area": "bus",
+   "where": "501 Hwy 54, Carrboro",
+   "walk": "1.2 mi",
+   "bus": "CM, J",
+   "rent": 1140,
+   "rent_note": "~$27/mo fixed fees",
+   "beds": "2BR/1BA, 900 sq ft",
+   "start": "2027-08",
+   "lease_months": [
+    6,
+    10,
+    12
+   ],
+   "status": "Replied",
+   "next": "Students get lowest rate for any lease term; $99 deposit",
+   "contact": "Royal Park leasing office",
+   "link": "https://www.apartments.com/royal-park-students-save-up-to-10-carrboro-nc/jemxwp5/",
+   "notes": "Largest cheap unit. Built 1968."
+  },
+  {
+   "name": "Estes Park",
+   "manager": "Greystar",
+   "area": "bus",
+   "where": "306 Estes Dr, Carrboro",
+   "walk": "1.1 mi",
+   "bus": "N",
+   "rent": 1160,
+   "rent_note": "$1,160 base if you apply now",
+   "beds": "2BR/1BA, 770 sq ft",
+   "start": "2027-08",
+   "lease_months": [
+    9,
+    10,
+    12
+   ],
+   "status": "Replied",
+   "next": "Up to 10% off if the lease ends May/June",
+   "contact": "Estes Park leasing office",
+   "link": "https://www.apartments.com/estes-park-students-save-up-to-10-carrboro-nc/qrkee9w/",
+   "notes": "Fees: $75/adult app + $100 hold + $135 admin."
+  },
+  {
+   "name": "Franklin Woods",
+   "manager": "Greystar",
+   "area": "bus",
+   "where": "Chapel Hill",
+   "walk": "",
+   "bus": "",
+   "rent": 1386,
+   "rent_note": "Email: $1,540 base, $1,386 with 10% student discount (listing shows $1,690 - get quote in writing)",
+   "beds": "2BR",
+   "start": "2027-08",
+   "lease_months": [
+    10,
+    12
+   ],
+   "status": "Replied",
+   "next": "Offers 10-month lease",
+   "contact": "919-635-4027",
+   "link": "https://gscapts.com/",
+   "notes": "Waitlist keeps base rent."
+  },
+  {
+   "name": "Laurel Ridge",
+   "manager": "",
+   "area": "bus",
+   "where": "1100 W Hwy 54 Bypass",
+   "walk": "~1.3-1.5 mi",
+   "bus": "CM, J",
+   "rent": 1230,
+   "rent_note": "~$500 more up front than others",
+   "beds": "2BR/1BA, 920 sq ft",
+   "start": "2027-08",
+   "lease_months": [
+    6,
+    10,
+    12
+   ],
+   "status": "Not contacted",
+   "next": "Ask about August pre-leasing",
+   "contact": "",
+   "link": "https://www.apartments.com/",
+   "notes": "6-18 month leases."
+  },
+  {
+   "name": "Collins Crossing",
+   "manager": "",
+   "area": "bus",
+   "where": "501 Jones Ferry Rd, Carrboro",
+   "walk": "",
+   "bus": "check route",
+   "rent": 1200,
+   "rent_note": "",
+   "beds": "2BR/2BA, 840 sq ft",
+   "start": "2027-08",
+   "lease_months": [
+    12
+   ],
+   "status": "Not contacted",
+   "next": "",
+   "contact": "",
+   "link": "https://www.apartments.com/",
+   "notes": "Own bathrooms at this price."
+  },
+  {
+   "name": "Shadowood",
+   "manager": "Greystar",
+   "area": "bus",
+   "where": "110 Piney Mountain Rd",
+   "walk": "",
+   "bus": "HS, NS",
+   "rent": 1241,
+   "rent_note": "",
+   "beds": "2BR/1.5BA",
+   "start": "2027-08",
+   "lease_months": [
+    12
+   ],
+   "status": "Emailed",
+   "next": "No reply yet",
+   "contact": "shadowood@greystar.com",
+   "link": "https://www.apartments.com/",
+   "notes": ""
+  },
+  {
+   "name": "Carolina Apartments",
+   "manager": "Greystar",
+   "area": "bus",
+   "where": "401 Hwy 54 Bypass, Carrboro",
+   "walk": "1.7 mi",
+   "bus": "CM, J",
+   "rent": 1280,
+   "rent_note": "Utility package $195/mo available",
+   "beds": "2BR/1.5BA",
+   "start": "2027-08",
+   "lease_months": [
+    12
+   ],
+   "status": "Replied",
+   "next": "Student waitlist with hold deposit; 10% off",
+   "contact": "Carolina Apartments leasing",
+   "link": "https://gscapts.com/apartments/north-carolina/carolina-apartments/",
+   "notes": ""
+  },
+  {
+   "name": "Bridges at Chapel Hill",
+   "manager": "Greystar",
+   "area": "bus",
+   "where": "Chapel Hill",
+   "walk": "",
+   "bus": "J",
+   "rent": 1370,
+   "rent_note": "$1,360-$1,380 today",
+   "beds": "2BR/2BA",
+   "start": "2027-08",
+   "lease_months": [
+    12
+   ],
+   "status": "Replied",
+   "next": "Availability known 60-90 days before move-in",
+   "contact": "bridgesatch@greystar.com",
+   "link": "https://www.apartments.com/",
+   "notes": ""
+  },
+  {
+   "name": "Sunstone",
+   "manager": "Greystar",
+   "area": "bus",
+   "where": "Chapel Hill",
+   "walk": "",
+   "bus": "stop at entrance",
+   "rent": 1400,
+   "rent_note": "$1,380-$1,419",
+   "beds": "2BR",
+   "start": "2027-08",
+   "lease_months": [
+    6,
+    10,
+    12
+   ],
+   "status": "Replied",
+   "next": "6-10 month leases",
+   "contact": "sunstonenc@greystar.com",
+   "link": "https://www.apartments.com/",
+   "notes": "$750 deposit."
+  },
+  {
+   "name": "Booker Creek",
+   "manager": "Greystar",
+   "area": "bus",
+   "where": "2525 Booker Creek Rd",
+   "walk": "2.9 mi",
+   "bus": "G",
+   "rent": 1255,
+   "rent_note": "",
+   "beds": "2BR/1.5BA townhome, 1,030 sq ft",
+   "start": "2027-08",
+   "lease_months": [
+    12
+   ],
+   "status": "Replied",
+   "next": "Apply to lock rate",
+   "contact": "(919) 635-1940",
+   "link": "https://gscapts.com/apartments/north-carolina/booker-creek-townhouse-apartments/",
+   "notes": "Farther out."
+  },
+  {
+   "name": "The Hartley at Blue Hill",
+   "manager": "Greystar",
+   "area": "bus",
+   "where": "625 S Elliott Rd",
+   "walk": "",
+   "bus": "",
+   "rent": null,
+   "rent_note": "Pricing later",
+   "beds": "1-2BR",
+   "start": "2027-08",
+   "lease_months": [
+    10,
+    12
+   ],
+   "status": "Replied",
+   "next": "Waitlist opens January 2027",
+   "contact": "(984) 330-7963",
+   "link": "https://www.apartments.com/",
+   "notes": "10-month leases."
+  }
+ ],
+ "minneapolis": {
+  "need": "Neal only, own room, furnished, about June 5 - Aug 14, 2027 (internship June 7 - Aug 13). Budget $1,100-$1,400/month.",
+  "options": [
+   {
+    "name": "UMN Wilkins Hall intern housing",
+    "where": "1212 University Ave SE",
+    "commute": "~30-35 min Green Line",
+    "price": "$43/night (~$3,010 for the summer)",
+    "status": "Not contacted",
+    "link": "https://housing.umn.edu/node/1231",
+    "notes": "Furnished, utilities, laundry. Pay in full; refund minus $30 up to 14 business days before. Books close May 1, 2027."
+   },
+   {
+    "name": "Furnished Finder private room (private bath)",
+    "where": "near downtown",
+    "commute": "",
+    "price": "$1,000/month",
+    "status": "Not contacted",
+    "link": "https://www.furnishedfinder.com/property/738330_1",
+    "notes": "Summer 2027 availability not confirmed."
+   },
+   {
+    "name": "Furnished Finder private room (shared bath)",
+    "where": "near downtown",
+    "commute": "",
+    "price": "$900/month",
+    "status": "Not contacted",
+    "link": "https://www.furnishedfinder.com/property/427728_1",
+    "notes": ""
+   },
+   {
+    "name": "Furnished Finder room, Uptown",
+    "where": "Uptown",
+    "commute": "transit",
+    "price": "$1,200/month",
+    "status": "Not contacted",
+    "link": "https://www.furnishedfinder.com/property/976657_1",
+    "notes": ""
+   },
+   {
+    "name": "Aberdeen Apartments (furnished studio)",
+    "where": "500 E 14th St, Elliot Park",
+    "commute": "~20 min walk",
+    "price": "from $1,500/month + $75 utilities",
+    "status": "Not contacted",
+    "link": "https://www.apartments.com/aberdeen-apartments-minneapolis-mn/wjvqy5l/",
+    "notes": "Short-term leases on furnished units only. $500 deposit."
+   }
+  ]
+ }
+}

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neal & Aashay Housing Tracker</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fffdf8;--ink:#1d2321;--mute:#5d6763;--line:#e3ded2;--accent:#2f6f5e;--accent2:#c8692c;--warn:#a5481b;--good:#2f6f5e;--chip:#ece7db}
+@media (prefers-color-scheme:dark){:root{--bg:#141816;--card:#1c2220;--ink:#e7ece9;--mute:#9aa6a1;--line:#2c3532;--accent:#6dbba4;--accent2:#e09a63;--warn:#f0a074;--good:#6dbba4;--chip:#26302c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:26px;margin:0 0 4px;letter-spacing:-.01em}h2{font-size:19px;margin:32px 0 10px}
+.sub{color:var(--mute);margin:0 0 18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:14px 0 18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.stat b{display:block;font-size:22px;font-variant-numeric:tabular-nums}.stat span{color:var(--mute);font-size:13px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 12px}
+select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:900px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);background:var(--chip);position:sticky;top:0}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.name{font-weight:600}.small{color:var(--mute);font-size:13px}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;background:var(--chip);white-space:nowrap}
+.s-Replied,.s-Tour{background:#d9efe6;color:#1f5546}.s-Applied,.s-Signed{background:#2f6f5e;color:#fff}
+.s-Call,.s-Email{background:#f6e2d2;color:#8a3d12}.s-No{opacity:.6;text-decoration:line-through}
+@media (prefers-color-scheme:dark){.s-Replied,.s-Tour{background:#1f3d35;color:#bfe7d9}.s-Call,.s-Email{background:#3e2a1d;color:#f3c3a0}}
+.walk{color:var(--good);font-weight:600}.busx{color:var(--accent2);font-weight:600}
+.warn{color:var(--warn)}
+a{color:var(--accent)}
+.note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:10px 14px;margin:10px 0;color:var(--mute)}
+footer{margin-top:28px;color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Neal &amp; Aashay — Housing Tracker</h1>
+  <p class="sub" id="sub">Loading…</p>
+
+  <div class="cards" id="cards"></div>
+  <div class="note"><b>How costs are counted.</b> We need Chapel Hill Aug 2027 – May 2028 (10 months). "You pay" uses the shortest lease each place offers that covers that span: a 12-month lease starting in August also bills May–July 2028; one starting in June bills June–July 2027 while Neal is in Minneapolis. Rent is the whole unit; per person = ÷ 2, before utilities (plan ~$75–125 each/month).</div>
+
+  <h2>Chapel Hill 2027–28 (2BR, ≤ $800 each)</h2>
+  <div class="bar">
+    <button data-f="all" class="on">All</button><button data-f="walk">Walkable</button><button data-f="bus">Bus</button>
+    <label class="small">Sort <select id="sort"><option value="loc">Location first</option><option value="pp">Rent per person</option><option value="year">School-year cost each</option><option value="status">Status</option></select></label>
+    <label class="small">Status <select id="stat"><option value="">Any</option></select></label>
+  </div>
+  <div class="tbl"><table><thead><tr>
+    <th>Place</th><th>Where</th><th>2BR rent</th><th>Each / mo</th><th>Lease</th><th>Unused months</th><th>School year, each</th><th>Status</th><th>Next step</th>
+  </tr></thead><tbody id="ch"></tbody></table></div>
+
+  <h2>Minneapolis — summer 2027 (Neal, own room)</h2>
+  <p class="small" id="mnneed"></p>
+  <div class="tbl"><table><thead><tr><th>Option</th><th>Where / commute to 800 Nicollet Mall</th><th>Price</th><th>Status</th><th>Notes</th></tr></thead><tbody id="mn"></tbody></table></div>
+
+  <footer>Data lives in <code>data.json</code> in this repo. To update a status, edit that file on GitHub (pencil icon) or ask Claude to update it. Prices checked Nov 28, 2026; listings change daily — confirm before paying anything.</footer>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const ym=s=>{const [y,m]=s.split('-').map(Number);return y*12+(m-1)};
+const NEED_FROM=ym('2027-08'), NEED_TO=ym('2028-05');
+function leasePlan(p){
+  const s=ym(p.start.slice(0,7)); const opts=(p.lease_months||[12]).slice().sort((a,b)=>a-b);
+  let L=opts.find(L=>s+L-1>=NEED_TO); let covers=true; if(L==null){L=opts[opts.length-1];covers=false}
+  const end=s+L-1; let unused=0; for(let k=s;k<=end;k++){ if(k<NEED_FROM||k>NEED_TO) unused++; }
+  return {L,unused,covers,start:s};
+}
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmtYm=k=>MON[k%12]+' '+Math.floor(k/12);
+const money=n=>n==null?'—':'$'+Math.round(n).toLocaleString();
+const sKey=s=>s.split(' ')[0];
+let D, filt='all';
+function render(){
+  const order=D.statuses; const sortBy=$('#sort').value; const st=$('#stat').value;
+  let rows=D.chapel_hill.map((p,i)=>({...p,i,plan:leasePlan(p),pp:p.rent==null?null:p.rent/2}));
+  rows.forEach(r=>r.year=r.pp==null?null:r.pp*r.plan.L);
+  rows=rows.filter(r=>(filt==='all'||r.area===filt)&&(!st||r.status===st));
+  const cmp={loc:(a,b)=>(a.area===b.area?a.i-b.i:(a.area==='walk'?-1:1)),pp:(a,b)=>(a.pp??1e9)-(b.pp??1e9),year:(a,b)=>(a.year??1e9)-(b.year??1e9),status:(a,b)=>order.indexOf(b.status)-order.indexOf(a.status)}[sortBy];
+  rows.sort(cmp);
+  $('#ch').innerHTML=rows.map(r=>`<tr>
+    <td><div class="name">${r.link?`<a href="${r.link}" target="_blank" rel="noopener">${r.name}</a>`:r.name}</div><div class="small">${r.manager||''}${r.beds?' · '+r.beds:''}</div></td>
+    <td><span class="${r.area==='walk'?'walk':'busx'}">${r.area==='walk'?'Walk':'Bus'}</span> <span class="small">${[r.walk,r.bus&&('bus '+r.bus)].filter(Boolean).join(' · ')}</span><div class="small">${r.where||''}</div></td>
+    <td class="num">${money(r.rent)}<div class="small">${r.rent_note||''}</div></td>
+    <td class="num"><b>${money(r.pp)}</b></td>
+    <td class="small">${r.plan.L} mo from ${fmtYm(r.plan.start)}${(r.lease_months||[]).length>1?'<br>offers '+r.lease_months.join('/')+' mo':''}</td>
+    <td class="num ${r.plan.unused?'warn':''}">${r.plan.covers?(r.plan.unused||'0'):'<span class="warn">ends early</span>'}</td>
+    <td class="num">${money(r.year)}</td>
+    <td><span class="pill s-${sKey(r.status)}">${r.status}</span></td>
+    <td class="small">${r.next||''}${r.contact?'<br>'+r.contact:''}${r.notes?'<br><i>'+r.notes+'</i>':''}</td>
+  </tr>`).join('');
+  const all=D.chapel_hill, walk=all.filter(p=>p.area==='walk');
+  const best=a=>a.filter(p=>p.rent).map(p=>({p,v:p.rent/2*leasePlan(p).L})).sort((x,y)=>x.v-y.v)[0];
+  const bw=best(walk), ba=best(all);
+  const cnt=s=>all.filter(p=>p.status===s).length;
+  $('#cards').innerHTML=[
+    [all.length,'places tracked'],[walk.length,'walkable'],[cnt('Replied'),'have replied'],[cnt('Email drafted')+cnt('Call needed'),'waiting on us to send/call'],
+    [bw?money(bw.v):'—','cheapest walkable school year (each)'+(bw?' · '+bw.p.name:'')],[ba?money(ba.v):'—','cheapest overall (each)'+(ba?' · '+ba.p.name:'')]
+  ].map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
+}
+fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
+  D=d; $('#sub').textContent=d.school_year.note+'  ·  Updated '+d.updated;
+  $('#stat').innerHTML='<option value="">Any</option>'+d.statuses.map(s=>`<option>${s}</option>`).join('');
+  $('#mnneed').textContent=d.minneapolis.need;
+  $('#mn').innerHTML=d.minneapolis.options.map(o=>`<tr><td class="name">${o.link?`<a href="${o.link}" target="_blank" rel="noopener">${o.name}</a>`:o.name}</td><td class="small">${o.where}${o.commute?' · '+o.commute:''}</td><td class="num">${o.price}</td><td><span class="pill s-${sKey(o.status)}">${o.status}</span></td><td class="small">${o.notes||''}</td></tr>`).join('');
+  render();
+}).catch(e=>{$('#sub').textContent='Could not load data.json: '+e});
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filt=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.classList.toggle('on',x===b));render()});
+$('#sort').onchange=render;$('#stat').onchange=render;
+</script>
+</body>
+</html>
