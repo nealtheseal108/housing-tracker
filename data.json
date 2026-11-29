@@ -449,6 +449,19 @@
   "need": "Neal only, own room, furnished, June 1 - Aug 13, 2027 (U.S. Bank internship, 800 Nicollet Mall). Plan: summer sublease from a UMN student. Hard cap $1,300/month all-in (rent + utilities).",
   "options": [
    {
+    "commute": "walk, about 5-20 min depending on block (estimate)",
+    "link": "https://www.rentcafe.com/average-rent-market-trends/us/mn/minneapolis/loring-park/",
+    "name": "Summer sublease downtown / Loring Park (walk to work)",
+    "next": "First choice. Watch Craigslist sublets, Facebook Marketplace, Furnished Finder Feb-May 2027 for studios or rooms whose lease runs past Aug 13.",
+    "notes": "Loring Park studios average about $1,000/mo on year leases (RentCafe, May 2026); a summer sublease of one fits the $1,300 cap if utilities stay near $75.",
+    "order": 98,
+    "price": "target $900-$1,200/mo + utilities",
+    "region": "mn",
+    "status": "Not contacted",
+    "updated_at": "2026-11-28",
+    "where": "Downtown West, Loring Park, Elliot Park, North Loop (pricier). Closest to 800 Nicollet Mall."
+   },
+   {
     "commute": "Green Line to Nicollet Mall station, about 15-20 min (estimate)",
     "link": "https://umn.uloop.com/housing",
     "name": "Summer sublease near UMN (Green Line)",
@@ -524,5 +537,5 @@
   ]
  },
  "changes": [],
- "synced_at": "2026-11-28T16:45-08:00"
+ "synced_at": "2026-11-28T16:46-08:00"
 }
