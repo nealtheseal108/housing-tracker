@@ -446,8 +446,21 @@
   }
  ],
  "minneapolis": {
-  "need": "Neal only, own room, furnished, about June 5 - Aug 14, 2027 (internship June 7 - Aug 13). Hard cap $1,300/month all-in (rent + utilities); aim for $1,000-$1,300.",
+  "need": "Neal only, own room, furnished, June 1 - Aug 13, 2027 (U.S. Bank internship, 800 Nicollet Mall). Plan: summer sublease from a UMN student. Hard cap $1,300/month all-in (rent + utilities).",
   "options": [
+   {
+    "commute": "Green Line to Nicollet Mall station, about 15-20 min (estimate)",
+    "link": "https://umn.uloop.com/housing",
+    "name": "Summer sublease near UMN (Green Line)",
+    "next": "Join the UMN housing/sublet groups now; most summer sublets post Feb-May 2027. Ask each lease's end date: it must run to Aug 13.",
+    "notes": "Students leave in May, so summer sublets near campus are usually furnished and cheap. Never pay before a video or in-person tour and a landlord-approved sublease agreement.",
+    "order": 99,
+    "price": "target $600-$1,000/mo",
+    "region": "mn",
+    "status": "Not contacted",
+    "updated_at": "2026-11-28",
+    "where": "Washington Ave SE, Dinkytown, Stadium Village: The Station on Washington, Yugo 412 Lofts, WaHu, The Standard, The 700"
+   },
    {
     "commute": "~30-35 min Green Line",
     "link": "https://housing.umn.edu/node/1231",
@@ -511,5 +524,5 @@
   ]
  },
  "changes": [],
- "synced_at": "2026-11-28T16:43-08:00"
+ "synced_at": "2026-11-28T16:45-08:00"
 }
